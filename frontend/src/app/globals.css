@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-board: #111412;
+  --color-board-line: #3a403c;
+  --color-board-text: #d5dad6;
+  --color-amber: #ffb52e;
+  --color-sheet: #ffffff;
+  --color-desk: #e6eae7;
+  --color-line: #cbd1cd;
+  --color-ink: #151a17;
+  --color-muted: #55605a;
+  --color-forecast: #0e5a8a;
+  --color-forecast-wash: #dce9f1;
+  --color-actual: #d2691e;
+  --color-alert: #9c2f12;
+  --color-alert-wash: #fbece6;
+  --font-sans: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.figure {
+  font-stretch: 78%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forecast);
+  outline-offset: 2px;
+}
+
+.on-board :focus-visible {
+  outline-color: var(--color-amber);
+}
