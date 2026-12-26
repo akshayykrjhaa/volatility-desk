@@ -1,0 +1,34 @@
+[project]
+name = "volatility-desk-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2",
+  "numpy>=2",
+  "pandas>=2.2",
+  "arch>=7",
+  "yfinance>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "httpx2", "ruff"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls Yahoo Finance over the network"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN"]
